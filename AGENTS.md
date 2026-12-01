@@ -1,3 +1,14 @@
 # Architecture rules
 - Keep AI request timeout handling in a client data helper and waiting feedback in a separate view component; this keeps request behavior independent of page presentation.
 - Use shared button and form primitives for minimum touch sizes and readable input text; this keeps accessibility consistent across pages.
+## Others work in this repository too
+
+Other agents (Claude, Hermes) and the owner push to `main` here. Git does not tell you when someone
+else has pushed, so before you change anything:
+
+1. Run `git pull --rebase origin main` – even if you worked here a minute ago.
+2. Run it again right before you push. A rejected push means someone else pushed first: pull, then push again.
+3. Never `git push --force`, and never rewrite `main`.
+4. Shipholm builds `main` after every push. Do not publish this app from a local copy with
+   `upload_site` / `publish_site` – it would overwrite what others pushed.
+5. Say in your answer which commit you started from.
