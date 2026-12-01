@@ -79,7 +79,7 @@ export default function SagaSida() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary/10 to-background">
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-3 px-4">
+        <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-3 pl-24 pr-4">
           <Link to="/" className="text-muted-foreground hover:text-foreground" aria-label="Tillbaka">
             <ArrowLeft className="h-5 w-5" />
           </Link>
