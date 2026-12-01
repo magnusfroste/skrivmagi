@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Check, Lightbulb, Loader2, Sparkles, Volume2, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -139,10 +139,27 @@ export default function Skapa() {
     lasUpp(t, () => setLaser(false));
   };
 
-  const oppnaSagan = () => {
-    sparaSaga(saga);
+  // A text is finished when all three parts have been written or when the child opens the story,
+  // whichever comes first; one round_done per round (the text is saved by itself, so many children
+  // never open it).
+  const klarRapporterad = useRef(false);
+  const startSaga = useRef(saga);
+  const rapporteraKlar = () => {
+    if (klarRapporterad.current) return;
+    klarRapporterad.current = true;
     const klara = DELAR.filter(d => text(d.key).trim().length > 0).length;
     report('round_done', Math.round((klara / DELAR.length) * 100));
+  };
+
+  useEffect(() => {
+    if (saga === startSaga.current) return;
+    if (DELAR.every(d => text(d.key).trim().length > 0)) rapporteraKlar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saga]);
+
+  const oppnaSagan = () => {
+    sparaSaga(saga);
+    rapporteraKlar();
     navigate(`/saga/${saga.id}`);
   };
 
