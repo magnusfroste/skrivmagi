@@ -33,7 +33,7 @@ export default function Hem() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary/5 to-background">
       <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4" style={{ paddingLeft: "calc(88px + env(safe-area-inset-left))" }}>
           <span className="flex items-center gap-2 font-semibold">
             <Sparkles className="h-5 w-5 text-primary" />
             Skrivmagi
